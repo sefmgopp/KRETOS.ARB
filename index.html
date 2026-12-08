@@ -13,7 +13,8 @@
     }
 
     body {
-      background-image: linear-gradient(rgba(70, 0, 0, 0.72), rgba(25, 0, 0, 0.88)), url('bg.jpg');
+      /* استخدام صورتك logo.png في الخلفية مع تدرج أحمر ناري */
+      background-image: linear-gradient(rgba(75, 0, 0, 0.78), rgba(20, 0, 0, 0.92)), url('logo.png');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -56,6 +57,7 @@
       box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
     }
 
+    /* الصورة الدائرية الأمامية */
     .front-logo {
       width: 155px;
       height: 155px;
@@ -67,9 +69,10 @@
       display: block;
     }
 
+    /* العنوان الرئيسي */
     .main-title {
       color: #ff2a2a;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: bold;
       text-align: center;
       line-height: 1.5;
@@ -142,8 +145,10 @@
     }
 
     .start-btn {
+      display: block;
       width: 100%;
       padding: 15px;
+      text-decoration: none;
       background: linear-gradient(180deg, #ff1a1a, #990000);
       color: #ffffff;
       border: 2px solid #ff6666;
@@ -202,125 +207,100 @@
       transform: scale(1.03);
       box-shadow: 0 0 18px #ff1a1a;
     }
-
-    #msg-box {
-      margin-top: 15px;
-      color: #ffcccc;
-      font-size: 15px;
-      font-weight: bold;
-      min-height: 24px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <div class="top-bar">
     <button class="cache-btn" onclick="updateCache()">تحديث الكاش ↻</button>
     <div class="status-badge" id="platform-info">جاري الفحص...</div>
   </div>
 
-  <!-- الصورة الدائرية -->
   <img src="logo.png" alt="Kratos Logo" class="front-logo">
 
-  <!-- العنوان الرئيسي -->
   <h1 class="main-title">من تطوير سيف مع كريتوس يوسف<br>موقع تهكير عربي مستقر</h1>
   <div class="sub-status" id="status-text">جاهز لتفعيل التهكير وتحميل التطبيقات</div>
 
-  <!-- قسم تفعيل التهكير -->
+  <!-- قسم تفعيل التهكير الفعلي -->
   <div class="card-box">
-    <div class="section-title">اختر نسخة التهكير (HEN)</div>
+    <div class="section-title">تفعيل التهكير (HEN)</div>
     <select id="henVersion" class="hen-select">
-      <option value="GoldHEN v2.4b18">GoldHEN v2.4b18 (الأكثر استقراراً)</option>
-      <option value="GoldHEN v2.4b17">GoldHEN v2.4b17</option>
-      <option value="GoldHEN v2.3">GoldHEN v2.3</option>
+      <option value="GoldHEN">GoldHEN (الأكثر استقراراً)</option>
+      <option value="PS4HEN">PS4HEN</option>
     </select>
-    <button class="start-btn" onclick="runJailbreak()">تفعيل التهكير الآن ⚡</button>
-    <div id="msg-box"></div>
+    <!-- مرتبط مباشرة بملف exploit.html الموجود في مستودعك -->
+    <a href="exploit.html" class="start-btn" onclick="startExploit()">تفعيل التهكير الآن ⚡</a>
   </div>
 
-  <!-- قسم جميع تطبيقات PS4 -->
+  <!-- قسم مكتبة التطبيقات الشاملة -->
   <div class="card-box">
     <div class="section-title">مكتبة تطبيقات وأدوات PS4 الشاملة (PKG) 📥</div>
-    <div class="section-note">اضغط على أي تطبيق من متصفح البلايستيشن لبدء التحميل أو فتح صفحة التنزيل المباشر</div>
+    <div class="section-note">اضغط على أي تطبيق من متصفح البلايستيشن لبدء التحميل المباشر</div>
 
-    <!-- 1. المتجر الشامل -->
     <div class="apps-grid">
       <a class="pkg-btn featured" href="https://pkg-zone.com" download onclick="notifyDownload('متجر HB-Store الشامل')">
         ⭐ متجر التطبيقات الشامل HB-Store
-        <span>تحميل مباشر PKG ⬇ (يضم عشرات التطبيقات والألعاب المجانية)</span>
+        <span>تحميل مباشر PKG ⬇ (يضم كل تطبيقات وألعاب الهومبريو)</span>
       </a>
     </div>
 
-    <!-- 2. إدارة الملفات والألعاب -->
     <div class="cat-header">📂 إدارة الملفات والألعاب</div>
     <div class="apps-grid">
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مدير الملفات PS4-Xplorer 2.0')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مدير الملفات Xplorer 2.0')">
         مدير الملفات Xplorer 2.0
         <span>تصفح ونقل الملفات ⬇</span>
       </a>
-
       <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مدير الألعاب Itemzflow')">
         مدير الألعاب Itemzflow
         <span>تشغيل وتنظيم الألعاب ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://github.com" download onclick="notifyDownload('أداة التخزينات Apollo Save Tool')">
+      <a class="pkg-btn" href="https://github.com" download onclick="notifyDownload('أداة التخزينات Apollo')">
         أداة التخزينات Apollo
         <span>تحميل مباشر PKG ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('نقل الملفات عبر الشبكة EZ-Remote')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('نقل الملفات EZ-Remote')">
         نقل الملفات EZ-Remote
-        <span>تحميل مباشر FTP/SMB ⬇</span>
+        <span>نقل عبر الشبكة FTP ⬇</span>
       </a>
     </div>
 
-    <!-- 3. أدوات النظام والحرارة والمراوح -->
-    <div class="cat-header">🌡️ التحكم بالحرارة والمراوح والنظام</div>
+    <div class="cat-header">🌡️ الحرارة والمراوح والنظام</div>
     <div class="apps-grid">
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('قياس حرارة الجهاز PS4 Temperature')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('قياس حرارة الجهاز')">
         قياس حرارة الجهاز
         <span>PS4 Temperature ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('التحكم بسرعة المروحة Fan Control')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('التحكم بالمروحة')">
         التحكم بالمروحة
         <span>PS4 Fan Control ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('حظر التحديثات ومنعها')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مانع التحديثات')">
         مانع التحديثات الدائم
-        <span>PS4 Update Blocker ⬇</span>
+        <span>Update Blocker ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('أداة تثبيت الحزم PKGi')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('تطبيق PKGi PS4')">
         تطبيق PKGi PS4
         <span>تنزيل الحزم والتحديثات ⬇</span>
       </a>
     </div>
 
-    <!-- 4. الميديا والمحاكيات -->
     <div class="cat-header">🎬 الميديا والمحاكيات</div>
     <div class="apps-grid">
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مشغل الوسائط pPlay')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مشغل الفيديو pPlay')">
         مشغل الفيديو pPlay
-        <span>تشغيل الأفلام والترجمة ⬇</span>
+        <span>أفلام وترجمة عربية ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('محاكي الألعاب الكلاسيكية RetroArch')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('محاكي RetroArch')">
         محاكي RetroArch
-        <span>تشغيل ألعاب PS1 و سيجا ⬇</span>
+        <span>ألعاب PS1 وسيجا ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مكتبة PKG-Zone الكاملة')">
+      <a class="pkg-btn" href="https://pkg-zone.com" target="_blank" onclick="notifyDownload('مكتبة PKG-Zone')">
         مكتبة PKG-Zone الكاملة
         <span>جميع تطبيقات PS4 ⬇</span>
       </a>
-
-      <a class="pkg-btn" href="https://brewology.com" target="_blank" onclick="notifyDownload('مكتبة Brewology PS4')">
+      <a class="pkg-btn" href="https://brewology.com" target="_blank" onclick="notifyDownload('مكتبة Brewology')">
         مكتبة Brewology
-        <span>أرشيف التطبيقات والأدوات ⬇</span>
+        <span>أرشيف الأدوات ⬇</span>
       </a>
     </div>
   </div>
@@ -330,3 +310,17 @@
       const ua = navigator.userAgent;
       const platformBox = document.getElementById('platform-info');
       if (ua.includes('PlayStation 4')) {
+        platformBox.innerText = 'الجهاز: PlayStation 4 ✅';
+      } else {
+        platformBox.innerText = 'المتصفح: هاتف / كمبيوتر';
+      }
+    };
+
+    function startExploit() {
+      document.getElementById('status-text').innerText = '⚡ جاري الانتقال لتفعيل التهكير...';
+    }
+
+    function notifyDownload(appName) {
+      document.getElementById('status-text').innerText = '📥 جاري تحميل: ' + appName;
+    }
+
